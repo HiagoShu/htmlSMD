@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex01</title>
+</head>
+<body>
+    <h1>Lista de Tarefas</h1>
+    <input type="text" id="newTask" placeholder="Digite uma nova tarefa">
+    <button onclick="addTask()">Adicionar Tarefa</button>
+    <ul id="taskList"></ul>
+    <script>
+        function addTask(){
+            var newTaskText = document.getElementById('newTask').value;
+
+            if(newTaskText.trim() ===''){
+                alert("Por favor digite uma tarefa");
+                return;
+            }
+            var newTaskElement = document.createElement('li');
+
+            newTaskElement.textContent = newTaskText;
+
+            document.getElementById('taskList').appendChild(newTaskElement);
+
+            document.getElementById('newTask').value = ''
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Lista de Tarefas</h1>
+    <input type="text" id="tarefaInput" placeholder="Digite uma nova tarefa">
+    <button onclick="addTarefa()">Adicionar Tarefa</button>
+
+    <ul id="lista"></ul>
+    <script>
+        function addTarefa(){
+            var newTaskText = document.getElementById('tarefaInput').value;
+            if(newTaskText.trim() === ''){
+                alert('Digite uma tarefa');
+            }
+
+            var newTaskElement = document.createElement('li');
+            newTaskElement.textContent = newTaskText;
+
+            document.getElementById('lista').appendChild(newTaskElement);
+
+            document.getElementById('tarefaInput')='';
+        }
+    </script>
+</body>
+</html>,

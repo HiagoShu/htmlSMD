@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ex01</title>
+
+    <style>
+        .concluida {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Lista de Tarefas</h1>
+
+    <input type="text" id="entrada" placeholder="Digite uma nova tarefa">
+
+    <button onclick="adicionar()">Adicionar Tarefa</button>
+
+    <button onclick="excluirConcluidas()">Excluir concluídas</button>
+
+    <ul id="lista"></ul>
+
+    <script>
+
+        function adicionar() {
+            const entrada = document.getElementById('entrada');
+
+            if (entrada.value.trim() === '') {
+                alert('Digite uma tarefa!');
+                return;
+            }
+
+            const li = document.createElement('li');
+
+            li.innerHTML = `
+                <input type="checkbox" onchange="marcar(this)">
+                ${entrada.value}
+            `;
+
+            document.getElementById('lista').appendChild(li);
+
+            entrada.value = '';
+        }
+
+        function marcar(caixa) {
+            caixa.parentElement.classList.toggle('concluida');
+        }
+
+        function excluirConcluidas() {
+            const conc = document.querySelectorAll('.concluida');
+
+            conc.forEach(item => item.remove());
+        }
+
+    </script>
+
+</body>
+</html>
